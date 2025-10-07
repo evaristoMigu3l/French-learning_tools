@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Random word generator</title>
+<style>
+    :root{
+        --bg: #FFEFD5;
+        --container-max: 680px;
+        --gap: 1rem;
+    }
+
+    html,body{ height:100%; }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        padding: 2rem;
+        background: linear-gradient(180deg,#fff 0%, #f7f7f7 100%);
+        -webkit-font-smoothing:antialiased;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 0.6rem 1rem;
+        font-size: 1rem;
+        cursor: pointer;
+        border: none;
+        border-radius: 6px;
+        background: #1976d2;
+        color: white;
+    }
+
+    #random-word {
+        margin-top: 1rem;
+        font-size: clamp(1.25rem, 4vw, 1.5rem);
+        font-weight: 700;
+        word-break: break-word;
+        text-align: center;
+    }
+
+   #fetchinng-word {
+       margin-top: 0.5rem;
+       font-size: 0.95rem;
+       color: gray;
+       min-height:1.2em;
+       text-align:center;
+   }
+
+    #container {
+
+        display: grid;
+        place-items: center;
+        gap: var(--gap);
+        width: 80%;
+        max-width: var(--container-max);
+        background-color: var(--bg);
+        padding: 1.25rem 1rem;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+
+    h1{ margin:0; font-size: clamp(1.25rem, 5vw, 1.75rem); text-align:center; color: #346fbd; font-weight: 700;}
+    p{ margin:0; text-align:center }
+
+    /* Layout adjustments for small screens */
+    @media (max-width: 480px){
+        body{ padding:1rem }
+        #container{ padding: 1rem; border-radius:10px }
+        button{ width:100%; padding:0.75rem }
+    }
+
+
+
+
+
+
+
+
+
+
+
+</style>
+
+
+
+
+
+</head>
+<body>
+    
+<div id="container">
+<h1>Random word french generator</h1>
+<p>Click the button to generate a random word:</p>
+<button id="generate-button">Generate</button>
+<p id="fetchinng-word"></p>
+<p id="random-word"></p>
+</div>
+
+<script >
+
+document.getElementById("generate-button").addEventListener("click", function() {
+    document.getElementById("fetchinng-word").innerText = "Fetching a random word...";
+    fetch("https://random-word-api.herokuapp.com/word?number=1&lang=fr")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("random-word").innerText = data[0];
+            document.getElementById("fetchinng-word").innerText = "";
+        })
+        .catch(error => {
+            document.getElementById("fetchinng-word").innerText = "Error fetching word.";
+            console.error("Error:", error);
+        });
+});
+
+
+
+
+
+</script>
+</body>
+</html>
