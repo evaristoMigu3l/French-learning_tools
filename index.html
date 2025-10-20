@@ -16,11 +16,17 @@
     body {
         font-family: Arial, Helvetica, sans-serif;
         display: flex;
+        flex-direction: column;
+        height: 100%;
         justify-content: center;
         align-items: center;
         margin: 0;
         padding: 2rem;
         background: linear-gradient(180deg,#fff 0%, #f7f7f7 100%);
+        background-image: url('frenchy.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;            
         -webkit-font-smoothing:antialiased;
         box-sizing: border-box;
     }
@@ -74,7 +80,19 @@
         button{ width:100%; padding:0.75rem }
     }
 
-
+.intro{
+    text-align: center;
+    color: #1dd3cac2;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: block;
+    position: relative;
+    z-index: 1;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+    
 
 
 
@@ -92,7 +110,7 @@
 
 </head>
 <body>
-    
+    <h1 class="intro"></h1> <br>
 <div id="container">
 <h1>Random word french generator</h1>
 <p>Click the button to generate a random word:</p>
@@ -116,7 +134,17 @@ document.getElementById("generate-button").addEventListener("click", function() 
             console.error("Error:", error);
         });
 });
-
+let intro = document.querySelector('.intro');
+let i = 0;
+function introAnimation() {
+    const text = "Learn any random french word each day";
+    if (i < text.length) {
+        intro.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(introAnimation, 100);
+    }
+}
+introAnimation();
 
 
 
